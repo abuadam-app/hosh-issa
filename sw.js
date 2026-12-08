@@ -1,5 +1,5 @@
 /* HI web - تخزين مؤقت عشان يفتح من غير نت. النسخة في اسم الكاش: غيّرها مع كل نشرة. */
-var C='hi-web-1';
+var C='hi-web-2';
 var CORE=['./','index.html','manifest.webmanifest','web.js','directory.js','streets.js','azkar.js',
   'prayer.js','islam.js','services.js','ledger.js','quran.js','adam.png',
   'data/directory.json','data/services.json','data/board.json',
