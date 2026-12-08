@@ -1055,7 +1055,7 @@ document.addEventListener('click',function(ev){
   if(d.q)return openAdd(d.q);
   if(d.asknotif){closeSheet();try{if(window.Islam&&Islam.ensureNotif)Islam.ensureNotif()}catch(e){}return}
   if(d.asklater){closeSheet();return}
-  if(d.act==='share'){var st='↗ HI - دليل حوش عيسى كله في موبايلك 📍 أرقام وخدمات البلد، محفظة فلوس، مواقيت الصلاة، ومباريات. افتحه من هنا:\nhttps://abuadam-app.github.io/hosh-issa/';try{if(window.Bridge&&Bridge.shareApp){Bridge.shareApp(st);return}}catch(e){}try{if(window.Bridge&&Bridge.share){Bridge.share(st);return}}catch(e2){}openUrl('https://wa.me/?text='+encodeURIComponent(st));return}
+  if(d.act==='share'){var st='↗ HI - دليل حوش عيسى كله في موبايلك 📍 أرقام وخدمات البلد، محفظة فلوس، مواقيت الصلاة، ومباريات. افتحه من هنا:\nhttps://abuadam-app.github.io/hosh-issa/get/';try{if(window.Bridge&&Bridge.shareApp){Bridge.shareApp(st);return}}catch(e){}try{if(window.Bridge&&Bridge.share){Bridge.share(st);return}}catch(e2){}openUrl('https://wa.me/?text='+encodeURIComponent(st));return}
   if(d.act==='theme'){pref.theme=pref.theme==='dark'?'light':'dark';savePref();applyTheme();return render(true)}
   if(d.act==='hide'){pref.hide=!pref.hide;savePref();return render(true)}
   if(d.act==='export'){var ex={};for(var kk in db)ex[kk]=db[kk];ex.dir=ud;ex.pref=pref;var txt=JSON.stringify(ex);pref.lastBackup=today();savePref();var lb=$('lastbk');if(lb){lb.textContent='آخر نسخة احتياطية: '+pref.lastBackup;lb.style.color='var(--green)'}if(window.Bridge&&Bridge.share)Bridge.share(txt);else $('bk').innerHTML='<textarea readonly>'+esc(txt)+'</textarea>';return}
