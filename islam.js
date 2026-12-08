@@ -168,11 +168,13 @@ function adhanTestIn2(){
   if(!ok){if(b)b.innerHTML='<p style="color:var(--red);font-size:11.5px;margin:2px 4px">مش قادر أظبط المنبه</p>';return}
   if(b)b.innerHTML='<p style="color:var(--amber);font-size:11.5px;margin:2px 4px;line-height:1.8">المنبه متسجل. اقفل التطبيق خالص دلوقتي واستنى دقيقتين — لازم تسمع الأذان لوحده. بعد ما تسمعه افتح التطبيق تاني وشوف السطر اللي فوق.</p>';
 }
+function shortOn(){try{if(window.Adhan&&Adhan.isShort)return !!Adhan.isShort()}catch(e){}return false}
 function scrPrayer(){
   var t=times(),np=nextP(),now=new Date(),rem=Math.round((np.v-(now.getHours()+now.getMinutes()/60+now.getSeconds()/3600))*60);
   var rh=Math.floor(rem/60),rm=rem%60;
   var h='<div class="pg">'+hdr('مواقيت الصلاة');
   h+=(window.WEB?'<div class="card" style="padding:12px 14px;margin:2px 0 10px"><b style="font-size:13.5px">الأذان مش في نسخة المتصفح</b><p style="margin:6px 0 0;color:var(--tx2);font-size:12.5px;line-height:1.85">المواقيت تحت مظبوطة بنفس طريقة التطبيق، بس الصوت والإشعارات محتاجين تطبيق الأندرويد. <a href="https://github.com/abuadam-app/hosh-issa/releases/latest" style="color:var(--green)">صفحة التحميل</a></p></div>':'<div style="display:flex;gap:8px;margin:2px 0 8px"><button class="big" data-ptest="1" style="flex:1;margin:0;font-size:14px">🔊 اسمع الأذان</button><button class="big sec2" data-ptest2="1" style="flex:1;margin:0;font-size:13px">⏱️ جرّب بعد دقيقتين</button></div><div id="adhnres">'+adhanResLine(adhanLast())+'</div><p style="color:var(--tx3);font-size:11.5px;margin:8px 4px 12px">«جرّب بعد دقيقتين» بيظبط منبه حقيقي زي منبه الصلاة: دوس عليه، اقفل التطبيق خالص من التطبيقات الأخيرة، واستنى — لازم تسمع الأذان لوحده</p>');
+  if(window.Adhan&&Adhan.isShort){var shOn=shortOn();h+='<div class="card" style="padding:12px 16px;display:flex;align-items:center;gap:10px;margin:0 0 8px"><span style="flex:1;font-size:13.5px">أذان قصير<small style="display:block;color:var(--tx3);font-size:11.5px;margin-top:3px;line-height:1.7">تكبيرة قصيرة بدل الأذان الكامل — نفس الإشعار ونفس وقت الصلاة</small></span><button class="ptgl'+(shOn?' on':'')+'" data-pshort="1" aria-label="أذان قصير"></button></div>'}
   h+='<div class="chips">'+CITIES.map(function(c){return '<button class="chip'+(S.city===c.k?' on':'')+'" data-pcity="'+c.k+'">'+c.n+'</button>'}).join('')+'</div>';
   h+='<div class="card"><div class="npbig"><small>الصلاة القادمة'+(np.d?' (بكرة)':'')+'</small><span class="t">'+pName(np.k)+'</span><span class="cd" id="npcd">فاضل '+(rh?ard(rh)+' ساعة و':'')+ard(rm)+' دقيقة</span></div>';
   PN.forEach(function(p){var k=p[0],v=tAdj(t[k],k),isN=(k===np.k&&!np.d),on=S.adhan[k];
@@ -273,6 +275,7 @@ function scrCredits(){
   h+='<li><b>الأذكار:</b> من كتاب حصن المسلم للشيخ سعيد بن علي بن وهف القحطاني، بمصادرها وفضلها كما وردت. الآيات جوه الأذكار من نص تنزيل المراجع.</li>';
   h+='<li><b>مواقيت الصلاة:</b> حساب فلكي على موبايلك بطريقة الهيئة المصرية العامة للمساحة (الفجر ١٩٫٥° والعشاء ١٧٫٥°)، بدون إنترنت.</li>';
   h+='<li><b>صوت الأذان:</b> تسجيل «Beautiful adhan» للمؤلف Adam-synagda على ويكيميديا كومنز، رخصة CC0 (ملكية عامة).</li>';
+  h+='<li><b>الأذان القصير:</b> مقطع من تسجيل أذان على ويكيميديا كومنز (ملف Adhan.ogg)، رخصة CC0 (ملكية عامة) — commons.wikimedia.org/wiki/File:Adhan.ogg</li>';
   h+='<li><b>خط القرآن:</b> خط أميري قرآن (Amiri Quran) — SIL Open Font License.</li>';
   h+='</ul><p style="color:var(--tx3);font-size:11.5px;margin:10px 0 0">لو لقيت أي خطأ في نص أو توقيت، قولّنا عشان نصلحه. دقة المواقيت ممكن تختلف دقيقة عن التقويم الرسمي.</p></div>';
   return h+'</div>'}
@@ -306,6 +309,7 @@ function click(d,t){
     schedAll();render(true);return true}
   if(d.poff){var o=S.off[d.poff]||0;o+=5;if(o>10)o=-10;S.off[d.poff]=o;save();schedAll();render(true);return true}
   if(d.pset){try{if(window.Islam&&Islam.openSettings)Islam.openSettings(d.pset)}catch(e){}return true}
+  if(d.pshort){var sv=!shortOn();try{if(window.Adhan&&Adhan.setShort)Adhan.setShort(sv)}catch(e){}toast(sv?'من دلوقتي الأذان القصير':'رجعنا للأذان الكامل');render(true);return true}
   if(d.ptest){adhanTest();return true}
   if(d.ptest2){adhanTestIn2();return true}
   if(d.pping){try{if(window.Islam&&Islam.testPing)Islam.testPing();else toast('الميزة دي بتشتغل جوه التطبيق المسطب')}catch(e){}return true}
